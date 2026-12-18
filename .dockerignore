@@ -1,0 +1,9 @@
+.git/
+data/
+artifacts/
+secretkeys.py
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.ipynb
