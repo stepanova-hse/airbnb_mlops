@@ -6,3 +6,4 @@ data/
 .DS_Store
 secretkeys.py
 Thumbs.db
+artifacts/
