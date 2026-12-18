@@ -101,6 +101,8 @@ jupyter lab
 - Dockerfile.train - Docker образ для обучения
 - compose.yaml - настройка запуска контейнеров
 - .dockerignore - файлы, исключаемые при сборке Docker образа
+- api.py - API для получения предсказаний
+- Dockerfile.api - Docker-образ для запуска API
 
 ## Модель
 
@@ -136,3 +138,51 @@ docker compose up --build train
 метрики качества и сохраняет модель в Docker volume model_data.
 
 После завершения обучения контейнер останавливается.
+
+
+## Запуск обучения и API
+
+Для запуска всего проекта используется команда:
+
+```bash
+docker compose up --build
+```
+
+Сначала запускается контейнер обучения, затем модель
+сохраняется в общем volume и запускается API.
+
+Для проверки API нужно открыть:
+http://127.0.0.1:8000/docs
+
+Выбрать POST /predict, нажать Try it out и отправить запрос.
+
+Пример запроса:
+
+```json
+{
+  "latitude": 51.5111,
+  "longitude": -0.19825,
+  "accommodates": 2,
+  "bathrooms": 1,
+  "bedrooms": 1,
+  "beds": 1,
+  "minimum_nights": 4,
+  "neighbourhood_cleansed": "Kensington and Chelsea",
+  "property_type": "Entire rental unit",
+  "room_type": "Entire home/apt"
+}
+```
+
+Пример ответа:
+
+```json
+{
+  "predicted_price": 252.87459350579456
+}
+```
+
+Для остановки контейнеров используется команда:
+
+```bash
+docker compose down
+```
