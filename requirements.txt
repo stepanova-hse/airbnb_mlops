@@ -7,3 +7,5 @@ ipykernel
 fastapi
 uvicorn
 mlflow>=3,<4
+pytest
+httpx
