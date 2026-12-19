@@ -7,3 +7,5 @@ data/
 secretkeys.py
 Thumbs.db
 artifacts/
+mlruns/
+mlartifacts/
