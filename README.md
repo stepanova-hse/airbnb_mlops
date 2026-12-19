@@ -240,3 +240,32 @@ GitHub устанавливает Python 3.11 и зависимости прое
 выполняет все тесты через Pytest.
 
 Результаты проверок можно посмотреть во вкладке Actions на GitHub.
+
+
+## Streamlit
+
+В приложении можно загрузить CSV с объявлениями, получить прогнозы
+стоимости аренды, посмотреть статистику и сравнить распределения цен.
+
+Для запуска:
+
+```bash
+pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+Приложение доступно по адресу http://localhost:8501.
+
+Модель обучается автоматически при первом запуске приложения.
+Если локальных данных нет, необходимо настроить доступ к S3.
+
+Для проверки приложения можно создать CSV из 300 объявлений
+валидационной выборки без фактических цен:
+
+```bash
+python -c "import pandas as pd; from train import split_data, FEATURES; df = pd.read_csv('data/listings.csv', dtype={'listing_id': str}); _, val, _ = split_data(df); val.sample(300, random_state=42)[['listing_id'] + FEATURES].to_csv('data/new_listings.csv', index=False)"
+```
+
+Полученный файл `data/new_listings.csv` нужно загрузить в приложение.
+
+В качестве baseline используются прогнозы на тестовой выборке.
