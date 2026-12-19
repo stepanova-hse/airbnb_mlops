@@ -6,3 +6,4 @@ jupyterlab
 ipykernel
 fastapi
 uvicorn
+mlflow>=3,<4
